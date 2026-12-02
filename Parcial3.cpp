@@ -18,7 +18,7 @@ struct Nodo {
 };
 
 void mostrarGrafo(int matriz[6][6], char vertices[]) {
-    cout << "\nAristas del grafo:\n";
+    cout << "Aristas del grafo:" << endl;
 
     for (int i = 0; i < 6; i++) {
         for (int j = i + 1; j < 6; j++) {
@@ -32,7 +32,7 @@ void mostrarGrafo(int matriz[6][6], char vertices[]) {
 void analizarGrafo(int matriz[6][6], char vertices[]) {
     int aristas = 0;
 
-    cout << "\nCantidad de vertices: 6\n";
+    cout << "Cantidad de vertices: 6" << endl;
 
     for (int i = 0; i < 6; i++) {
         int grado = 0;
@@ -69,7 +69,7 @@ void analizarGrafo(int matriz[6][6], char vertices[]) {
         }
     }
 
-    cout << "\nVertices a distancia de dos aristas desde A:\n";
+    cout << "Vertices a distancia de dos aristas desde A:" << endl;
 
     for (int i = 0; i < 6; i++) {
         if (distancia[i] == 2) {
@@ -120,8 +120,7 @@ void postorden(Nodo* raiz) {
 }
 
 int EncontrarMaximo(int datos[], int n, int i, int mayor) {
-    cout << "Llamada: i = " << i
-         << ", mayor = " << mayor << endl;
+    cout << "Llamada: i = " << i << ", mayor = " << mayor << endl;
 
     if (i == n) {
         cout << "Caso base. Retorna: " << mayor << endl;
@@ -141,9 +140,7 @@ int EncontrarMaximo(int datos[], int n, int i, int mayor) {
     return resultado;
 }
 
-
-void generarOrdenBalanceado(vector<int>& valores, int inicio,
-                            int fin, vector<int>& orden) {
+void generarOrdenBalanceado(vector<int>& valores, int inicio, int fin, vector<int>& orden) {
     if (inicio > fin) {
         return;
     }
@@ -167,7 +164,7 @@ void liberarArbol(Nodo* raiz) {
 
 int main() {
 
-    cout << "\n=== PARTE I ===\n";
+    cout << "PARTE 1" << endl;
 
     char vertices[6] = {'A', 'B', 'C', 'D', 'E', 'F'};
 
@@ -183,7 +180,7 @@ int main() {
     mostrarGrafo(matriz, vertices);
     analizarGrafo(matriz, vertices);
 
-    cout << "\n=== PARTE II ===\n";
+    cout << "PARTE 2" << endl;
 
     int valoresBST[] = {
         500, 100, 1500, 20, 300, 1000,
@@ -196,29 +193,29 @@ int main() {
         raiz = insertar(raiz, valoresBST[i]);
     }
 
-    cout << "\nRecorrido Preorden:\n";
+    cout << "Preorden:" << endl;
     preorden(raiz);
 
-    cout << "\n\nRecorrido Inorden:\n";
+    cout << endl << "Inorden:" << endl;
     inorden(raiz);
 
-    cout << "\n\nRecorrido Postorden:\n";
+    cout << endl << "Postorden:" << endl;
     postorden(raiz);
 
     cout << endl;
 
-    cout << "\n=== PARTE III ===\n";
+    cout << "PARTE 3" << endl;
 
     int datos[] = {15, 8, 32, 21, 45, 12};
     int n = 6;
 
-    cout << "\nLlamadas recursivas:\n";
+    cout << "Llamadas recursivas:" << endl;
 
     int maximo = EncontrarMaximo(datos, n, 1, datos[0]);
 
-    cout << "\nEl valor maximo es: " << maximo << endl;
+    cout << "El valor maximo es: " << maximo << endl;
 
-    cout << "\n=== PARTE IV ===\n";
+    cout << "PARTE 4" << endl;
 
     int originales[] = {
         100, 500, 1000, 2000, 5000,
@@ -227,7 +224,7 @@ int main() {
 
     Nodo* desbalanceado = nullptr;
 
-    cout << "\nArbol original:\n";
+    cout << "Arbol original:" << endl;
 
     for (int i = 0; i < 9; i++) {
         desbalanceado = insertar(desbalanceado, originales[i]);
@@ -236,7 +233,7 @@ int main() {
     cout << "Preorden: ";
     preorden(desbalanceado);
 
-    cout << "\nInorden: ";
+    cout << endl << "Inorden: ";
     inorden(desbalanceado);
 
     vector<int> valores = {
@@ -248,7 +245,7 @@ int main() {
 
     generarOrdenBalanceado(valores, 0, 8, orden);
 
-    cout << "\n\nNueva secuencia de insercion:\n";
+    cout << endl << "Nueva secuencia:" << endl;
 
     for (int valor : orden) {
         cout << valor << " ";
@@ -260,15 +257,15 @@ int main() {
         balanceado = insertar(balanceado, valor);
     }
 
-    cout << "\n\nArbol optimizado:\n";
+    cout << endl << "Arbol optimizado:" << endl;
 
     cout << "Preorden: ";
     preorden(balanceado);
 
-    cout << "\nInorden: ";
+    cout << endl << "Inorden: ";
     inorden(balanceado);
 
-    cout << "\nPostorden: ";
+    cout << endl << "Postorden: ";
     postorden(balanceado);
 
     cout << endl;
